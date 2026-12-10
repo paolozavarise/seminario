@@ -2,18 +2,19 @@
 rem Avvia Jupyter Notebook con il Python embeddable nella cartella Python
 rem accanto a questo file e apre seminario.ipynb nel browser predefinito.
 rem I percorsi sono relativi alla cartella di questo file (%~dp0), quindi
-rem funziona con qualunque lettera di unita' (D:, E:, ...).
-rem Jupyter non scrive nulla qui: lavora su una copia della cartella
-rem Seminario nella cartella temporanea di Windows (%TEMP%\Seminario).
+rem funziona in qualunque cartella in cui venga estratto l'archivio.
+rem Lavora direttamente nella cartella Seminario accanto a questo file;
+rem solo configurazione, dati di runtime di Jupyter e profilo IPython
+rem vanno nella cartella temporanea (%TEMP%\Seminario) per non toccare
+rem il profilo utente di Windows.
 rem Per chiudere Jupyter: File > Shut Down nel browser,
 rem oppure premere due volte Ctrl+C in questa finestra.
 setlocal
 echo Avvio di Jupyter Notebook in corso...
 set "RADICE=%~dp0"
 set "PY_EXE=%RADICE%Python\python.exe"
-set "SORGENTE=%RADICE%Seminario"
+set "LAVORO=%RADICE%Seminario"
 set "BASE=%TEMP%\Seminario"
-set "LAVORO=%BASE%\notebook"
 
 if not exist "%PY_EXE%" (
   echo Errore: Python non trovato in "%PY_EXE%"
@@ -21,11 +22,8 @@ if not exist "%PY_EXE%" (
   exit /b 1
 )
 
-rem Copia il materiale nella cartella di lavoro. I file modificati in
-rem Jupyter (piu' recenti dell'originale) non vengono sovrascritti.
-robocopy "%SORGENTE%" "%LAVORO%" /E /XO /R:1 /W:1 /XD .ipynb_checkpoints __pycache__ /NFL /NDL /NJH /NJS /NP >nul
-if errorlevel 8 (
-  echo Errore nella copia di %SORGENTE% in %LAVORO%
+if not exist "%LAVORO%" (
+  echo Errore: cartella Seminario non trovata in "%LAVORO%"
   pause
   exit /b 1
 )
