@@ -164,7 +164,7 @@ Lo script è progettato per funzionare in modo completamente **portabile e isola
 
 - **Percorsi relativi (`%~dp0`)**: non usa percorsi assoluti, quindi la cartella può essere spostata ovunque o su qualsiasi lettera di unità (`C:`, `D:`, `E:`, ...).
 - **Lavoro diretto nella cartella `Seminario/`**: `welcome.bat` avvia Jupyter direttamente su `Seminario\seminario.ipynb` nella cartella del repository/estrazione, senza copiare i file in `%TEMP%`. Le modifiche salvate dal browser aggiornano quindi direttamente il notebook sul posto.
-- **Stato di Jupyter/IPython isolato in `%TEMP%\Seminario`**: configurazione, dati, file di runtime di Jupyter e profilo IPython vengono comunque reindirizzati sotto `%TEMP%\Seminario` (`JUPYTER_CONFIG_DIR`, `JUPYTER_DATA_DIR`, `JUPYTER_RUNTIME_DIR`, `IPYTHONDIR` e `JUPYTER_PREFER_ENV_PATH=1`), evitando di toccare il profilo utente di Windows o di sporcare la cartella del repository con file di runtime.
+- **Stato e file accessori isolati in `%TEMP%\Seminario`**: configurazione, dati, file di runtime di Jupyter, checkpoint dei notebook (`.ipynb_checkpoints`, tramite `--FileCheckpoints.root_dir`), documenti virtuali LSP (`JP_LSP_VIRTUAL_DIR`) e profilo IPython vengono reindirizzati sotto `%TEMP%\Seminario` (`JUPYTER_CONFIG_DIR`, `JUPYTER_DATA_DIR`, `JUPYTER_RUNTIME_DIR`, `IPYTHONDIR`, `JP_LSP_VIRTUAL_DIR` e `JUPYTER_PREFER_ENV_PATH=1`), evitando di toccare il profilo utente di Windows o di sporcare la cartella del repository con file di stato/checkpoint.
 - **Isolamento dall'ambiente di sistema**:
   - vengono rimosse tutte le variabili d'ambiente `PYTHON*` ereditate dal sistema (così non interferiscono nemmeno con i kernel);
   - `PATH` viene ristretto a `Python\`, `Python\Scripts\` e alle sole directory essenziali di Windows (`System32`, `Windows`, `Wbem`, `WindowsPowerShell`), garantendo che sia il server che i sottoprocessi usino sempre questo interprete ed evitando che JupyterLab invochi eventuali installazioni di Node.js/yarn di sistema bloccando l'avvio;
@@ -182,7 +182,7 @@ Lo script è progettato per funzionare in modo completamente **portabile e isola
 | **Download ZIP da GitHub** | ~**107 MB** | ~**107 MB** | Archivio compresso (senza `.git`) |
 | **Cartella estratta dallo ZIP** | ~**304 MB** | ~**346 MB** | ~17.221 file (tutto il necessario per eseguire il seminario) |
 | **Clone Git completo (`git clone`)** | ~**398 MB** | ~**440 MB** | Include anche la directory `.git/` (~94 MB) |
-| **Dati a runtime (`%TEMP%\Seminario`)** | pochi MB | pochi MB | File di configurazione, dati e runtime Jupyter/IPython |
+| **Dati a runtime (`%TEMP%\Seminario`)** | pochi MB | pochi MB | Configurazione, dati, runtime, checkpoint (`.ipynb_checkpoints`) e profilo IPython |
 
 **Spazio libero consigliato prima di iniziare:** almeno **500 MB** (considerando temporaneamente insieme lo ZIP scaricato e la cartella estratta).
 

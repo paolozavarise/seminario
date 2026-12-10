@@ -4,9 +4,10 @@ rem accanto a questo file e apre seminario.ipynb nel browser predefinito.
 rem I percorsi sono relativi alla cartella di questo file (%~dp0), quindi
 rem funziona in qualunque cartella in cui venga estratto l'archivio.
 rem Lavora direttamente nella cartella Seminario accanto a questo file;
-rem solo configurazione, dati di runtime di Jupyter e profilo IPython
-rem vanno nella cartella temporanea (%TEMP%\Seminario) per non toccare
-rem il profilo utente di Windows.
+rem configurazione, dati di runtime, checkpoint (.ipynb_checkpoints),
+rem documenti virtuali LSP e profilo IPython vanno nella cartella temporanea
+rem (%TEMP%\Seminario) per tenere pulita sia questa cartella sia il profilo
+rem utente di Windows.
 rem Per chiudere Jupyter: File > Shut Down nel browser,
 rem oppure premere due volte Ctrl+C in questa finestra.
 setlocal
@@ -15,6 +16,7 @@ set "RADICE=%~dp0"
 set "PY_EXE=%RADICE%Python\python.exe"
 set "LAVORO=%RADICE%Seminario"
 set "BASE=%TEMP%\Seminario"
+set "CHECKPOINTS=%BASE%\checkpoints"
 
 if not exist "%PY_EXE%" (
   echo Errore: Python non trovato in "%PY_EXE%"
@@ -39,15 +41,19 @@ rem garantisce che anche i sottoprocessi usino questo Python ed evita che
 rem JupyterLab esegua eventuali Node.js/yarn di sistema bloccando l'avvio.
 set "PATH=%RADICE%Python;%RADICE%Python\Scripts;%SystemRoot%\system32;%SystemRoot%;%SystemRoot%\System32\Wbem;%SystemRoot%\System32\WindowsPowerShell\v1.0"
 
-rem Configurazione, dati e file di runtime di Jupyter e profilo IPython
-rem nella cartella temporanea invece che nel profilo utente.
+rem Configurazione, dati, file di runtime, checkpoint di Jupyter,
+rem documenti virtuali LSP e profilo IPython nella cartella temporanea
+rem invece che nel profilo utente o nella cartella Seminario.
 set "JUPYTER_CONFIG_DIR=%BASE%\jupyter\config"
 set "JUPYTER_DATA_DIR=%BASE%\jupyter\data"
 set "JUPYTER_RUNTIME_DIR=%BASE%\jupyter\runtime"
 set "IPYTHONDIR=%BASE%\ipython"
+set "JP_LSP_VIRTUAL_DIR=%BASE%\lsp"
 set "JUPYTER_PREFER_ENV_PATH=1"
 
+if not exist "%CHECKPOINTS%" mkdir "%CHECKPOINTS%"
+
 cd /d "%LAVORO%"
-"%PY_EXE%" -I -B -m notebook "%LAVORO%\seminario.ipynb"
+"%PY_EXE%" -I -B -m notebook "--FileCheckpoints.root_dir=%CHECKPOINTS%" "%LAVORO%\seminario.ipynb"
 if errorlevel 1 pause
 endlocal
