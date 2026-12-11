@@ -15,26 +15,41 @@ Per chiudere Jupyter in modo pulito: **File > Shut Down** nel browser, oppure pr
 
 ---
 
+## Vantaggi rispetto alle soluzioni cloud (Colab, Kaggle, ecc.)
+
+L'esecuzione in locale tramite questo ambiente portabile offre diversi vantaggi concreti rispetto alle piattaforme notebook in cloud come Google Colab, Kaggle Notebooks o Binder:
+
+- **Nessun account né registrazione:** non richiede account Google, Kaggle o profili personali/aziendali, né l'accettazione di condizioni d'uso di servizi esterni. Si scarica, si estrae e si avvia con un doppio clic su `welcome.bat`.
+- **Privacy, sicurezza e conformità dei dati:** codice, notebook e dati restano interamente sulla propria macchina senza mai transitare su server di terze parti. È quindi utilizzabile anche con dati riservati e in reti aziendali o istituzionali in cui i servizi cloud sono limitati o bloccati da policy/firewall.
+- **Zero timeout, limiti di sessione o code:** nessuna disconnessione automatica per inattività, nessun limite di durata della sessione e nessuna perdita improvvisa delle variabili in memoria o dei file temporanei.
+- **Persistenza immediata e accesso diretto ai file locali:** le modifiche vengono salvate sul posto nella cartella `Seminario/` senza dover montare Google Drive, ricaricare file a ogni riavvio o gestire sincronizzazioni manuali.
+- **Ambiente riproducibile e controllato:** la versione di Python e tutte le librerie sono già incluse e fissate. Non occorre reinstallare pacchetti a ogni avvio di sessione e non c'è il rischio che aggiornamenti improvvisi del runtime cloud introducano incompatibilità durante il seminario.
+- **Indipendenza dalla connessione Internet:** l'intero stack Python/Jupyter gira offline in locale, rendendo l'esperienza fluida anche in aule con Wi-Fi assente o sovraccarico *(fanno eccezione solo eventuali celle che interrogano risorse web esterne, come le tessere cartografiche OpenStreetMap di `folium`)*.
+- **Portabile e non invasivo:** a differenza delle installazioni locali tradizionali, non richiede privilegi di amministratore, non sporca il sistema né il profilo utente e può essere distribuito anche su chiavetta USB o cartella condivisa e rimosso semplicemente cancellando la directory.
+- **Nessun costo ricorrente o vincolo di piattaforma:** pieno controllo sull'ambiente e sul proprio hardware, senza abbonamenti (es. piani Pro/Pro+) né limiti di spazio su disco imposti dal provider cloud.
+
+---
+
 ## Python incluso e librerie installate
 
 Il repository contiene una distribuzione **CPython 3.15.3 (64-bit, `win-amd64`)** basata sul pacchetto ufficiale *Windows embeddable* di Python, già preconfigurata per eseguire codice e notebook senza dipendere da eventuali altre installazioni Python presenti sul PC.
 
-All'interno di `Python\Lib\site-packages` sono preinstallati **96 pacchetti** (tra librerie principali e relative dipendenze):
+All'interno di `Python\Lib\site-packages` sono preinstallati **97 pacchetti** (tra librerie principali e relative dipendenze):
 
 - **Ambiente Jupyter e notebook interattivi**
   - `notebook` `7.6.6`, `jupyterlab` `4.6.7`, `jupyter_server` `2.21.2`, `jupyterlab_server` `2.29.0`, `jupyter_client` `8.10.0`, `jupyter_core` `5.9.1`, `jupyter-lsp` `2.3.1`, `jupyter_server_terminals` `0.5.4`
   - `ipython` `9.19.1`, `ipykernel` `7.4.0`, `debugpy` `1.8.22` (supporto debugger), `jedi` `0.20.2` (autocompletamento), `prompt_toolkit` `3.0.53`, `Pygments` `2.21.0`
-  - `nbformat` `5.11.1`, `nbclient` `0.11.0`, `nbconvert` `7.17.2`
+  - `nbformat` `5.11.1`, `nbclient` `0.11.0`, `nbconvert` `7.18.0`
   - Infrastruttura server, WebSocket, terminale e rendering: `tornado` `6.6.2`, `pyzmq` `27.3.0`, `anyio` `4.16.0`, `httpx` `0.29.0`, `pywinpty` `3.1.2`, `terminado` `0.19.0`, `Jinja2` `3.1.6`, `beautifulsoup4` `4.15.0`, `bleach` `6.4.0`, `mistune` `3.4.0`, `PyYAML` `6.0.4`, `jsonschema` `4.26.0`, `babel` `2.19.0`, `psutil` `7.2.2`, `Send2Trash` `2.2.0`
 - **Mappe, calcolo numerico e richieste HTTP**
   - `folium` `1.0.0` (mappe interattive Leaflet.js) con `branca` `0.8.2` e `xyzservices` `2026.9.1`
   - `numpy` `2.5.5` (calcolo numerico su array, incluse le librerie native `numpy.libs`)
   - `requests` `2.34.2`, `urllib3` `2.8.0`, `certifi` `2026.11.20`
 - **Gestione pacchetti**
-  - `pip` `26.3` (incluso, per installare all'occorrenza pacchetti aggiuntivi nell'ambiente portabile)
+  - `pip` `26.3.1` (incluso, per installare all'occorrenza pacchetti aggiuntivi nell'ambiente portabile)
 
 <details>
-<summary>Elenco completo dei 96 pacchetti installati</summary>
+<summary>Elenco completo dei 97 pacchetti installati</summary>
 
 ```text
 anyio==4.16.0
@@ -42,7 +57,7 @@ argon2-cffi==25.1.0
 argon2-cffi-bindings==26.2.0
 arrow==1.4.0
 asttokens==3.0.2
-async-lru==2.4.0
+async-lru==2.5.0
 attrs==26.1.0
 babel==2.19.0
 beautifulsoup4==4.15.0
@@ -62,7 +77,7 @@ fqdn==1.6.0
 h11==0.16.0
 httpcore==1.0.9
 httpx==0.29.0
-idna==3.21
+idna==3.22
 ipykernel==7.4.0
 ipython==9.19.1
 ipython_pygments_lexers==1.2.0
@@ -88,7 +103,7 @@ MarkupSafe==3.0.4
 matplotlib-inline==0.2.2
 mistune==3.4.0
 nbclient==0.11.0
-nbconvert==7.17.2
+nbconvert==7.18.0
 nbformat==5.11.1
 nest-asyncio2==1.7.4
 notebook==7.6.6
@@ -97,7 +112,7 @@ numpy==2.5.5
 packaging==26.4
 pandocfilters==1.5.1
 parso==0.8.8
-pip==26.3
+pip==26.3.1
 platformdirs==4.14.10
 prometheus_client==0.26.0
 prompt_toolkit==3.0.53
@@ -124,6 +139,7 @@ terminado==0.19.0
 tinycss2==1.5.1
 tornado==6.6.2
 traitlets==5.16.1
+turbohtml==1.16.5
 typing_extensions==4.16.0
 tzdata==2026.6
 uri-template==1.3.0
@@ -146,9 +162,12 @@ xyzservices==2026.9.1
 ```text
 .
 ├── welcome.bat          # Launcher Windows portabile e isolato
+├── Scripts/             # Script di manutenzione dell'ambiente (con percorsi relativi)
+│   ├── updateall.bat    # Aggiorna i pacchetti del Python portabile
+│   └── updateall.py
 ├── Seminario/
 │   └── seminario.ipynb  # Notebook del seminario
-└── Python/              # CPython 3.15.3 embeddable (win-amd64) + 96 pacchetti
+└── Python/              # CPython 3.15.3 embeddable (win-amd64) + 97 pacchetti
     ├── python.exe
     ├── python315.zip    # Libreria standard compressa
     ├── python315._pth   # Abilita `import site` per caricare site-packages
@@ -179,18 +198,18 @@ Lo script è progettato per funzionare in modo completamente **portabile e isola
 
 | Voce | Dimensione effettiva | Spazio su disco (NTFS, cluster 4 KB) | Note |
 | :--- | :---: | :---: | :--- |
-| **Download ZIP da GitHub** | ~**107 MB** | ~**107 MB** | Archivio compresso (senza `.git`) |
-| **Cartella estratta dallo ZIP** | ~**304 MB** | ~**346 MB** | ~17.221 file (tutto il necessario per eseguire il seminario) |
-| **Clone Git completo (`git clone`)** | ~**398 MB** | ~**440 MB** | Include anche la directory `.git/` (~94 MB) |
+| **Download ZIP da GitHub** | ~**109 MB** | ~**109 MB** | Archivio compresso (senza `.git`) |
+| **Cartella estratta dallo ZIP** | ~**309 MB** | ~**352 MB** | ~17.346 file (tutto il necessario per eseguire il seminario) |
+| **Clone Git completo (`git clone`)** | ~**403 MB** | ~**446 MB** | Include anche la directory `.git/` (~94 MB) |
 | **Dati a runtime (`%TEMP%\Seminario`)** | pochi MB | pochi MB | Configurazione, dati, runtime, checkpoint (`.ipynb_checkpoints`) e profilo IPython |
 
 **Spazio libero consigliato prima di iniziare:** almeno **500 MB** (considerando temporaneamente insieme lo ZIP scaricato e la cartella estratta).
 
 ### Dettaglio dell'occupazione per componente (cartella estratta)
 
-- `Python/Lib/` (`site-packages`, 16.614 file, inclusi ~56 MB di `.pyc`): **~256 MB**  
+- `Python/Lib/` (`site-packages`, 16.735 file, inclusi ~56 MB di `.pyc`): **~262 MB**  
   *(i pacchetti più pesanti: `numpy` + `numpy.libs` ~52 MB, `babel` ~32 MB, `debugpy` ~31 MB, `jupyterlab` ~24 MB, `notebook` ~16 MB, `jedi` ~14 MB, `pip` ~12 MB)*
 - `Python/` root (eseguibili, DLL OpenSSL/SQLite/VC++, `python315.zip`, estensioni `.pyd`): **~25 MB**
 - `Python/share/` (asset Jupyter, kernelspec, template `nbconvert`, `xyzservices`): **~18 MB**
 - `Python/Scripts/`: **~4 MB**
-- `Seminario/`, `welcome.bat`, `README.md`: **< 20 KB**
+- `Seminario/`, `Scripts/`, `welcome.bat`, `README.md`: **< 30 KB**
